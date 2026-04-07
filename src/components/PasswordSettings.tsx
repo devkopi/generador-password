@@ -42,26 +42,29 @@ export default function PasswordSettings({
       </div>
 
       <div className="flex items-center justify-between">
-        <Label className="text-sm">Incluir mayúsculas</Label>
+        <Label className="text-sm pr-10">Incluir mayúsculas</Label>
         <Switch
           checked={includeUppercase}
           onCheckedChange={setIncludeUppercase}
+          className="cursor-pointer"
         />
       </div>
 
       <div className="flex items-center justify-between">
-        <Label className="text-sm">Incluir números</Label>
+        <Label className="text-sm pr-10">Incluir números</Label>
         <Switch
           checked={includeNumbers}
           onCheckedChange={setIncludeNumbers}
+          className="cursor-pointer"
         />
       </div>
 
       <div className="flex items-center justify-between">
-        <Label className="text-sm">Incluir símbolos</Label>
+        <Label className="text-sm pr-10">Incluir símbolos</Label>
         <Switch
           checked={includeSymbols}
           onCheckedChange={setIncludeSymbols}
+          className="cursor-pointer"
         />
       </div>
     </div>

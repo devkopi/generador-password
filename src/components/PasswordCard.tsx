@@ -7,19 +7,28 @@ import PasswordSettings from "./PasswordSettings";
 import PasswordStrengthBar from "./PasswordStrengthBar";
 import { Copy, Check } from "lucide-react";
 
-// Función para generar contraseña aleatoria (simulada)
+// Esta función la uso para generar la contraseña aleatoria basándome en las preferencias
 function generatePassword(length: number, options: {
     includeUppercase: boolean;
     includeNumbers: boolean;
     includeSymbols: boolean;
 }) {
-    let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    // Empiezo con las minúsculas como base siempre
+    let chars = "abcdefghijklmnopqrstuvwxyz";
+    
+    // Si el usuario quiere mayúsculas, las agrego al conjunto
     if (options.includeUppercase) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    
+    // Si activaron los números, los sumo también
     if (options.includeNumbers) chars += "0123456789";
+    
+    // Y finalmente, si necesitan símbolos, los incluyo al final
     if (options.includeSymbols) chars += "!@#$%^&*()_+-=[]{}|;:',.<>/?";
 
+    // Si por alguna razón el conjunto queda vacío, retorno una cadena vacía
     if (chars.length === 0) return "";
 
+    // Genero la contraseña eligiendo caracteres aleatorios del conjunto que armé
     return Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
 }
 
